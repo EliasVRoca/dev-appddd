@@ -1,7 +1,8 @@
 <?php
 namespace Src\admin\user\application;
 
-use App\Models\User;
+use \Src\admin\user\domain\entities\User;
+use \Src\admin\user\domain\value_objects;
 use Src\admin\user\domain\contracts\UserRepositoryInterface;
 
 class CreateUserUseCase{
@@ -12,7 +13,11 @@ class CreateUserUseCase{
         $this->userRepository = $userRepository;
     }
 
-    public function execute(array $data){
-        // Implementation for creating a user goes here
+    public function __invoke(int $id, string $name, string $email){
+        $nameValueObject = new value_objects\UserName($name);
+        $emailValueObject = new value_objects\UserEmail($email);
+        $user = new User($id, $nameValueObject, $emailValueObject);
+        $this->userRepository->save($user);
+
     }
 }
